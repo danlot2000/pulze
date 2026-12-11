@@ -177,7 +177,9 @@ p { margin: 0; }
 .foot-links { display: flex; flex-wrap: wrap; gap: 12px 32px; }
 .foot-links a { color: var(--moon); text-decoration: none; font-size: 15px; }
 .foot-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.foot-fine { margin-top: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 48px; max-width: 980px; line-height: 1.55; }
+.foot-fine { margin-top: 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 48px; line-height: 1.55; }
+.foot-fine p { max-width: 46ch; }
+.foot-fine a { color: var(--moon); }
 
 /* ---------- Plain pages (delete account) ---------- */
 
