@@ -55,7 +55,7 @@ p { margin: 0; }
 
 .bar { display: flex; align-items: center; justify-content: space-between; padding-top: 22px; padding-bottom: 22px; }
 .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 700 20px var(--display); letter-spacing: -0.02em; }
-.logo img { width: 30px; height: 30px; }
+.logo .mark { width: 30px; height: 30px; flex: none; }
 .bar nav { display: flex; gap: 28px; }
 .bar nav a { text-decoration: none; color: var(--moon-dim); font-size: 15px; }
 .bar nav a:hover { color: var(--moon); }
@@ -138,15 +138,31 @@ p { margin: 0; }
 .plan + .plan li::before { border-color: var(--sunrise); background: var(--sunrise); }
 .plan li strong { font-weight: 600; }
 
-/* How your data reaches Pulze: a real chain, so it is drawn as one */
-.chain { margin-top: 56px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); position: relative; }
-.chain::before { content: ""; position: absolute; left: 7px; right: 12.5%; top: 7px; height: 2px; background: var(--sky-line); }
+/* How your data reaches Pulze: a real chain, so it is drawn as one.
+   Each step owns the line to the next step; the lines fill in order when the
+   chain scrolls into view (see the script at the bottom of index.html). */
+.chain { margin-top: 56px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .link { position: relative; padding-right: 24px; }
-.link .dot { position: relative; width: 16px; height: 16px; border-radius: 50%; background: var(--sky); border: 2px solid var(--ink); }
-.link:last-child .dot { background: var(--sunrise); border-color: var(--sunrise); }
+.link:not(:last-child)::before,
+.link:not(:last-child)::after { content: ""; position: absolute; top: 7px; left: 16px; right: 0; height: 2px; }
+.link:not(:last-child)::before { background: var(--sky-line); }
+.link:not(:last-child)::after { background: var(--teal); transform-origin: left center; }
+.link .dot { position: relative; z-index: 1; width: 16px; height: 16px; border-radius: 50%; background: var(--teal); border: 2px solid var(--teal); box-shadow: 0 0 0 6px rgba(45, 212, 191, .16); }
+.link:last-child .dot { background: var(--sunrise); border-color: var(--sunrise); box-shadow: 0 0 0 6px rgba(255, 107, 53, .18); }
 .link h3 { margin-top: 22px; }
 .link p { margin-top: 6px; font-size: 15px; color: var(--ink-soft); max-width: 28ch; }
 .chain-foot { margin-top: 40px; font-size: 15px; color: var(--ink-soft); max-width: 70ch; }
+
+/* Before it is seen: grey dots, empty lines. Only when the script runs. */
+.js .chain .dot { background: var(--sky); border-color: var(--sky-line); box-shadow: 0 0 0 0 rgba(45, 212, 191, 0); }
+.js .chain .link::after { transform: scaleX(0); }
+.js .chain.is-on .dot { background: var(--teal); border-color: var(--teal); box-shadow: 0 0 0 6px rgba(45, 212, 191, .16); }
+.js .chain.is-on .link:last-child .dot { background: var(--sunrise); border-color: var(--sunrise); box-shadow: 0 0 0 6px rgba(255, 107, 53, .18); }
+.js .chain.is-on .link::after { transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .chain .dot { transition: background-color .3s, border-color .3s, box-shadow .5s; transition-delay: calc(var(--i) * .55s); }
+  .js .chain .link::after { transition: transform .5s cubic-bezier(.5, 0, .3, 1); transition-delay: calc(var(--i) * .55s + .08s); }
+}
 
 /* Honest by design */
 .promises { margin-top: 48px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px clamp(32px, 6vw, 96px); }
@@ -189,10 +205,23 @@ p { margin: 0; }
   .hero-grid, .build, .plans, .promises, .page-body, .foot-fine { grid-template-columns: minmax(0, 1fr); }
   .hero-side { max-width: none; }
   .plan + .plan { border-left: 0; border-top: 1px solid var(--sky-line); }
-  .chain { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  .chain::before { left: 7px; right: auto; top: 8px; bottom: 8px; width: 2px; height: auto; }
-  .link { display: grid; grid-template-columns: 16px 1fr; column-gap: 20px; padding-right: 0; }
+  .chain { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .link { display: grid; grid-template-columns: 16px 1fr; column-gap: 20px; padding: 0 0 32px; }
+  .link:last-child { padding-bottom: 0; }
   .link .dot { grid-row: 1 / span 2; margin-top: 4px; }
+  .link:not(:last-child)::before,
+  .link:not(:last-child)::after { top: 20px; bottom: -4px; left: 7px; right: auto; width: 2px; height: auto; }
+  .link:not(:last-child)::after { transform-origin: center top; }
+  .js .chain .link::after { transform: scaleY(0); }
+  .js .chain.is-on .link::after { transform: none; }
+  .plans { border: 0; border-radius: 0; background: none; overflow: visible; gap: 14px; }
+  .plan { border: 1px solid var(--sky-line); border-radius: 18px; background: var(--sky-raised); padding: 26px 22px 18px; }
+  .plan + .plan { border: 1px solid var(--night); background: var(--night); }
+  .plan h3 { font-size: 24px; }
+  .plan ul { margin-top: 20px; }
+  .plan li { padding: 11px 0 11px 26px; font-size: 15.5px; line-height: 1.5; }
+  .plan li::before { top: 17px; }
+  .plan li:last-child { padding-bottom: 6px; }
   .link h3 { margin-top: 0; }
   .wake { position: static; transform: none; text-align: left; margin-bottom: 18px; }
   @media (prefers-reduced-motion: no-preference) {
@@ -204,6 +233,17 @@ p { margin: 0; }
   body { font-size: 16px; }
   .bar nav { gap: 18px; }
   .bar nav .opt { display: none; }
+  .bar { padding-top: 16px; padding-bottom: 16px; }
+  .hero { padding-top: 36px; }
+  .hero-grid { gap: 18px; }
+  .hero-side p { font-size: 17px; }
+  .status { margin-top: 20px; padding: 9px 14px 9px 12px; font-size: 14px; }
+  .night-chart { margin-top: 48px; }
+  .wake strong { font-size: 30px; }
+  .build { margin-top: 36px; }
+  .score-block .num { font-size: 104px; }
+  .inputs li { padding: 18px 0; }
+  .plans, .chain { margin-top: 36px; }
   .chart-body { padding-left: 46px; }
   .stage-labels { left: -46px; width: 42px; }
   .stage-labels span { font-size: 12px; }
