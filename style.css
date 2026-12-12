@@ -72,7 +72,7 @@ a.status:hover { border-color: var(--teal); background: rgba(45, 212, 191, .08);
 .status i { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 4px rgba(45, 212, 191, .15); }
 
 /* The example night */
-.night-chart { margin-left: 0; margin-right: 0; margin-bottom: 0; margin-top: clamp(56px, 9vh, 100px); padding-bottom: 36px; }
+.night-chart { margin-left: 0; margin-right: 0; margin-bottom: 0; margin-top: clamp(88px, 12vh, 132px); padding-bottom: 36px; }
 .chart { position: relative; }
 .chart-body { padding-left: 64px; }
 .stage-labels { position: absolute; left: -64px; top: 0; bottom: 0; width: 56px; }
@@ -192,9 +192,12 @@ a.status:hover { border-color: var(--teal); background: rgba(45, 212, 191, .08);
 .k-heart { background: var(--teal); }
 .k-load { background: repeating-linear-gradient(135deg, var(--sunrise) 0 3px, var(--sky) 3px 5px); outline: 1px solid var(--sunrise); outline-offset: -1px; }
 
-/* Real app screens (three), in a phone frame drawn in CSS (sharp at any size).
-   The status bar is part of each image, so the screen reads as a real phone. */
-.screens { margin-top: 56px; display: grid; grid-template-columns: repeat(3, minmax(0, 300px)); justify-content: space-between; gap: 40px; }
+/* Real app screens: a video of the app and two stills, in a phone frame drawn in CSS (sharp at any size).
+   The status bar is part of each image and of the video, so the screen reads as a real phone. */
+/* On wide screens each phone screen is 390 px wide, the app's real size, so its
+   text reads as it does on a phone (at 300 px it was 73% size and blurred on
+   ordinary monitors). Narrower windows get the swipeable row instead. */
+.screens { margin-top: 56px; display: grid; grid-template-columns: repeat(3, minmax(0, 406px)); justify-content: space-between; gap: 40px; }
 .screen { margin: 0; }
 .phone { position: relative; padding: 8px; border-radius: 42px; background: #0b0d12;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .10), inset 0 0 0 3px #1a1e29,
@@ -202,10 +205,20 @@ a.status:hover { border-color: var(--teal); background: rgba(45, 212, 191, .08);
 .phone::before, .phone::after { content: ""; position: absolute; right: -2px; width: 3px; border-radius: 0 2px 2px 0; background: #232836; }
 .phone::before { top: 17%; height: 7%; }
 .phone::after { top: 27%; height: 12%; }
-.phone img { display: block; width: 100%; height: auto; aspect-ratio: 1170 / 2634; border-radius: 34px; background: #0a0b0d; }
+.phone img, .phone video { display: block; width: 100%; height: auto; aspect-ratio: 1170 / 2634; border-radius: 34px; background: #090b0c; object-fit: cover; }
 .screen figcaption { margin-top: 22px; }
 .screen figcaption p { margin-top: 6px; font-size: 15px; color: var(--ink-soft); max-width: 28ch; }
 .screens:focus-visible { outline-offset: 8px; }
+.tour-toggle { margin-top: 14px; display: inline-flex; align-items: center; gap: 9px; padding: 9px 15px 9px 13px; border: 0; border-radius: 999px; background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--sky-line); color: var(--ink); font: 700 14px/1 var(--display); cursor: pointer; transition: box-shadow .2s ease; }
+.tour-toggle:hover { box-shadow: inset 0 0 0 1.5px var(--ink-soft); }
+.tour-toggle:focus-visible { border-radius: 999px; }
+.tt-icon { position: relative; width: 10px; height: 12px; }
+.tt-icon::before, .tt-icon::after { content: ""; position: absolute; top: 0; bottom: 0; width: 3px; border-radius: 1px; background: currentColor; }
+.tt-icon::before { left: 1px; }
+.tt-icon::after { right: 1px; }
+.is-paused .tt-icon::before { left: 1px; width: 0; height: 0; border-radius: 0; background: none; border-style: solid; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent currentColor; }
+.is-paused .tt-icon::after { display: none; }
 
 /* Plan prices */
 .price { margin-top: 10px; font-size: 16px; }
@@ -228,6 +241,16 @@ a.status:hover { border-color: var(--teal); background: rgba(45, 212, 191, .08);
 .cta:hover { box-shadow: 0 10px 26px -10px rgba(255, 107, 53, .7); }
 .cta.ghost { background: transparent; color: var(--moon); box-shadow: inset 0 0 0 1.5px var(--night-line); }
 .cta.ghost:hover { box-shadow: inset 0 0 0 1.5px var(--moon-dim); }
+.fallback { margin: 4px 0 26px; padding: 22px 24px; border-radius: 18px; box-shadow: inset 0 0 0 1px var(--night-line); max-width: 560px; }
+.fallback h3 { font-size: 18px; }
+.fallback p { margin-top: 6px; color: var(--moon-dim); font-size: 15.5px; max-width: 48ch; }
+.fallback p a { color: var(--moon); }
+.fallback-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; }
+.fallback .cta { padding: 12px 22px; font-size: 15px; }
+.copy { margin-top: 16px; padding: 6px 2px; border: 0; background: none; color: var(--moon); font: 600 15px/1.2 var(--text); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.copy:hover { color: #fff; }
+.copy-done { margin-top: 16px; color: var(--teal); font-size: 14px; }
+.copy-done:empty { display: none; }
 .beta-fine { margin-top: 6px; font-size: 14px; color: var(--moon-dim); max-width: 60ch; }
 .beta-fine a { color: var(--moon); }
 .beta-side h3 { font-size: 20px; }
@@ -273,14 +296,17 @@ a.status:hover { border-color: var(--teal); background: rgba(45, 212, 191, .08);
 
 /* ---------- Small screens ---------- */
 
+@media (max-width: 1099px) {
+  .screens { display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: var(--gutter); margin: 40px calc(-1 * var(--gutter)) 0; padding: 6px var(--gutter) 22px; scrollbar-width: none; }
+  .screens::-webkit-scrollbar { display: none; }
+  .screen { flex: 0 0 min(78vw, 340px); scroll-snap-align: start; }
+}
+
 @media (max-width: 860px) {
   .hero-grid, .build, .plans, .promises, .page-body, .foot-fine, .beta-grid { grid-template-columns: minmax(0, 1fr); }
   .score-block { position: static; }
-  .screens { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: var(--gutter); margin: 36px calc(-1 * var(--gutter)) 0; padding: 6px var(--gutter) 22px; scrollbar-width: none; }
-  .screens::-webkit-scrollbar { display: none; }
-  .screen { flex: 0 0 min(72vw, 280px); scroll-snap-align: start; }
   .phone { border-radius: 40px; }
-  .phone img { border-radius: 32px; }
+  .phone img, .phone video { border-radius: 32px; }
   .hero-side { max-width: none; }
   .plan + .plan { border-left: 0; border-top: 1px solid var(--sky-line); }
   .chain { grid-template-columns: minmax(0, 1fr); gap: 0; }
@@ -330,6 +356,10 @@ a.status:hover { border-color: var(--teal); background: rgba(45, 212, 191, .08);
   .bridge-key li { font-size: 14.5px; }
   .price strong { font-size: 26px; }
   .cta { display: block; text-align: center; }
+  .fallback { padding: 20px 18px; }
+  .fallback-actions { display: block; }
+  .copy { display: block; margin: 12px auto 0; }
+  .copy-done { display: block; text-align: center; margin-top: 6px; }
   .join li { padding-left: 48px; }
   .maker { margin-top: 24px; }
 }

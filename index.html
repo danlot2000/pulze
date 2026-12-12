@@ -40,7 +40,7 @@
       <h1>Know when to push or&nbsp;rest.</h1>
       <div class="hero-side">
         <p>Pulze reads last night from your watch and tells you, before breakfast, whether today is for training hard or taking it easy.</p>
-        <p class="compat">Built and tested with Garmin. Pulze reads from Android's Health Connect, so other watches that share sleep and heart rate there can work too.</p>
+        <p class="compat">Built and tested with Garmin. Samsung Galaxy Watch, Pixel Watch, Fitbit, Oura and WHOOP should work too, because their apps share sleep and heart rate with Health Connect. They haven't been tested yet.</p>
         <a class="status" href="#beta"><i aria-hidden="true"></i>Join the beta on Google Play</a>
       </div>
     </div>
@@ -127,21 +127,27 @@
     <p class="lede">Real screens from the app, filled with example data.</p>
     <div class="screens" role="region" aria-label="App screens" tabindex="0">
       <figure class="screen">
-        <div class="phone"><img src="screens/home-780.webp" srcset="screens/home-780.webp 780w, screens/home-1170.webp 1170w" sizes="(max-width: 860px) 280px, 300px" width="1170" height="2634" loading="lazy" decoding="async" alt="Pulze Home screen: readiness 93, Primed to perform, resting heart rate 52 against a usual of 52, sleep score 94, and this week's streak."></div>
+        <div class="phone">
+          <video class="tour" controls muted loop playsinline preload="none" poster="screens/tour-poster.webp" width="780" height="1756" aria-label="Video of the Pulze app with example data: Home with readiness 93, a tap on Recovered to see why, then the weekly recap with a week score of 92, and the Sleep tab with a score of 94 and its breakdown.">
+            <source src="screens/tour.mp4" type='video/mp4; codecs="avc1.640028"'>
+            <source src="screens/tour.webm" type='video/webm; codecs="vp9"'>
+          </video>
+        </div>
         <figcaption>
-          <h3>Home</h3>
-          <p>Readiness, last night's score and what to focus on today.</p>
+          <h3>A morning in Pulze</h3>
+          <p>Readiness and why it's that number, your week, then last night.</p>
+          <button class="tour-toggle" type="button" hidden><span class="tt-icon" aria-hidden="true"></span><span class="tt-label">Pause video</span></button>
         </figcaption>
       </figure>
       <figure class="screen">
-        <div class="phone"><img src="screens/sleep-780.webp" srcset="screens/sleep-780.webp 780w, screens/sleep-1170.webp 1170w" sizes="(max-width: 860px) 280px, 300px" width="1170" height="2634" loading="lazy" decoding="async" alt="Pulze Sleep screen: score 94 for Wednesday night, 7 hours 37 minutes asleep, what held the night back, and the five parts of the score."></div>
+        <div class="phone"><img src="screens/sleep-780.webp" srcset="screens/sleep-780.webp 780w, screens/sleep-1170.webp 1170w" sizes="(max-width: 600px) 78vw, (max-width: 1099px) 340px, (max-width: 1439px) 28vw, 406px" width="1170" height="2634" loading="lazy" decoding="async" alt="Pulze Sleep screen: score 94 for Wednesday night, 7 hours 37 minutes asleep, what held the night back, and the five parts of the score."></div>
         <figcaption>
           <h3>Sleep</h3>
           <p>Every part of the score, and what held the night back.</p>
         </figcaption>
       </figure>
       <figure class="screen">
-        <div class="phone"><img src="screens/week-780.webp" srcset="screens/week-780.webp 780w, screens/week-1170.webp 1170w" sizes="(max-width: 860px) 280px, 300px" width="1170" height="2634" loading="lazy" decoding="async" alt="Pulze weekly recap: week score 92 with sleep 91, activity 94 and recovery 92, and each day of the week."></div>
+        <div class="phone"><img src="screens/week-780.webp" srcset="screens/week-780.webp 780w, screens/week-1170.webp 1170w" sizes="(max-width: 600px) 78vw, (max-width: 1099px) 340px, (max-width: 1439px) 28vw, 406px" width="1170" height="2634" loading="lazy" decoding="async" alt="Pulze weekly recap: week score 92 with sleep 91, activity 94 and recovery 92, and each day of the week."></div>
         <figcaption>
           <h3>Weekly recap</h3>
           <p>Your week, day by day, against the week before.</p>
@@ -174,7 +180,7 @@
         <p>Scores it on your phone. Raw health data never leaves it.</p>
       </div>
     </div>
-    <p class="chain-foot">Pulze was built and tested with a Garmin watch and a FitDays smart scale. Other watches, bands and scales whose apps write to Health Connect should work too, but haven't been tested yet. The scale is optional and adds weight and body composition.</p>
+    <p class="chain-foot">Pulze was built and tested with a Garmin watch and a FitDays smart scale. Samsung Galaxy Watch, Pixel Watch, Fitbit, Oura and WHOOP share sleep and heart rate with Health Connect too, so they should work, but they haven't been tested yet. Some of them share less than Garmin, so a few numbers may be missing. The scale is optional and adds weight and body composition.</p>
   </section>
 
   <section class="inner section" aria-labelledby="h-honest">
@@ -237,7 +243,16 @@
             <a class="cta ghost" href="https://play.google.com/apps/testing/com.danlot.pulze">Open the tester page</a>
           </li>
         </ol>
-        <p class="beta-fine">Only the Pulze developer sees your email address in the group. It's used to run the test and nothing else, and you can leave the group any time. Questions or problems: <a href="mailto:support.pulze.app@gmail.com">support.pulze.app@gmail.com</a>.</p>
+        <div class="fallback">
+          <h3>Rather not join a Google Group?</h3>
+          <p>Email <a href="mailto:support.pulze.app@gmail.com?subject=Pulze%20beta">support.pulze.app@gmail.com</a> from the Google account you use on Google Play, and you'll be added to the test by hand. Then do step&nbsp;2.</p>
+          <div class="fallback-actions">
+            <a class="cta ghost" href="mailto:support.pulze.app@gmail.com?subject=Pulze%20beta&amp;body=Please%20add%20me%20to%20the%20Pulze%20beta.">Email to join</a>
+            <button class="copy" type="button" data-copy="support.pulze.app@gmail.com" hidden>Copy the address</button>
+            <span class="copy-done" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+        <p class="beta-fine">Only the Pulze developer sees your email address, in the group or in your email. It's used to run the test and nothing else, and you can leave any time. Questions or problems: <a href="mailto:support.pulze.app@gmail.com">support.pulze.app@gmail.com</a>.</p>
       </div>
       <div class="beta-side">
         <h3>What you need</h3>
@@ -248,7 +263,7 @@
           </li>
           <li>
             <strong>A watch that shares with Health Connect.</strong>
-            <span>Built and tested with Garmin. A smart scale is optional.</span>
+            <span>Built and tested with Garmin. Samsung Galaxy Watch, Pixel Watch, Fitbit, Oura and WHOOP should work too. A smart scale is optional.</span>
           </li>
         </ul>
         <p class="maker">Pulze is made by one developer in Slovakia and was built and tested on his own Garmin watch and FitDays scale. Every email to support reaches him directly.</p>
@@ -272,7 +287,7 @@
     <div class="foot-fine">
       <p>Pulze is published by Peter Lovič, developer name Danlot, Sumračná&nbsp;5, 821&nbsp;02&nbsp;Bratislava, Slovakia. Contact: <a href="mailto:support.pulze.app@gmail.com">support.pulze.app@gmail.com</a>.</p>
       <p>Pulze is a fitness and wellness app, not a medical device. It does not diagnose, treat or prevent any condition. Talk to a healthcare professional about any health concern. Pulze is for people aged 16 and over.</p>
-      <p>Pulze is an independent app. It is not affiliated with, endorsed by or sponsored by Garmin. Garmin and Garmin Connect are trademarks of Garmin Ltd. or its subsidiaries. Google Play, Google Groups and Health Connect are trademarks of Google LLC.</p>
+      <p>Pulze is an independent app. It is not affiliated with, endorsed by or sponsored by Garmin or any other watch maker named on this page. Garmin and Garmin Connect are trademarks of Garmin Ltd. or its subsidiaries. Google Play, Google Groups, Health Connect, Pixel Watch and Fitbit are trademarks of Google LLC. Samsung Galaxy Watch, Oura and WHOOP are trademarks of their respective owners.</p>
     </div>
   </div>
 </footer>
@@ -288,6 +303,39 @@
       if (entries[0].isIntersecting) { chain.classList.add("is-on"); io.disconnect(); }
     }, { threshold: 0.6 });
     io.observe(chain);
+  })();
+
+  // The app video: loads and plays only when it's on screen, pauses when it's
+  // not, and never starts by itself for people who asked for less motion.
+  (function () {
+    var v = document.querySelector(".tour"), btn = document.querySelector(".tour-toggle");
+    if (!v || !btn) return;
+    v.removeAttribute("controls");
+    btn.hidden = false;
+    var label = btn.querySelector(".tt-label");
+    var want = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var show = function () { var on = !v.paused; label.textContent = on ? "Pause video" : "Play video"; btn.classList.toggle("is-paused", !on); };
+    var play = function () { var r = v.play(); if (r && r.catch) r.catch(function () { show(); }); };
+    btn.addEventListener("click", function () { if (v.paused) { want = true; play(); } else { want = false; v.pause(); } });
+    v.addEventListener("play", show); v.addEventListener("pause", show);
+    show();
+    if (!("IntersectionObserver" in window)) { if (want) play(); return; }
+    new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) { if (want && v.paused) play(); }
+      else if (!v.paused) v.pause();
+    }, { threshold: 0.35 }).observe(v);
+  })();
+
+  // "Copy the address" next to the beta email button, for computers without a mail app.
+  (function () {
+    var b = document.querySelector(".copy"), done = document.querySelector(".copy-done");
+    if (!b || !navigator.clipboard) return;
+    b.hidden = false;
+    b.addEventListener("click", function () {
+      navigator.clipboard.writeText(b.getAttribute("data-copy")).then(function () {
+        done.textContent = "Copied"; setTimeout(function () { done.textContent = ""; }, 2500);
+      }, function () { done.textContent = b.getAttribute("data-copy"); });
+    });
   })();
 </script>
 </body>
