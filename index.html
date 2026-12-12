@@ -40,7 +40,7 @@
       <h1>Know when to push or&nbsp;rest.</h1>
       <div class="hero-side">
         <p>Pulze reads last night from your watch and tells you, before breakfast, whether today is for training hard or taking it easy.</p>
-        <p class="compat">Built and tested with Garmin. Samsung Galaxy Watch, Pixel Watch, Fitbit, Oura and WHOOP should work too, because their apps share sleep and heart rate with Health Connect. They haven't been tested yet.</p>
+        <p class="compat">Built and tested with a Garmin watch. Pulze reads your data through Android's Health Connect.</p>
         <a class="status" href="#beta"><i aria-hidden="true"></i>Join the beta on Google Play</a>
       </div>
     </div>
@@ -128,31 +128,41 @@
     <div class="screens" role="region" aria-label="App screens" tabindex="0">
       <figure class="screen">
         <div class="phone">
-          <video class="tour" controls muted loop playsinline preload="none" poster="screens/tour-poster.webp" width="780" height="1756" aria-label="Video of the Pulze app with example data: Home with readiness 93, a tap on Recovered to see why, then the weekly recap with a week score of 92, and the Sleep tab with a score of 94 and its breakdown.">
+          <video class="tour" controls muted loop playsinline preload="none" poster="screens/tour-poster.webp" width="780" height="1756" aria-label="Video of the Pulze app with example data: Home with readiness 93, the weekly recap with a week score of 92, the Sleep tab with a score of 94 and its breakdown, and the AI Coach answering why readiness is 93.">
             <source src="screens/tour.mp4" type='video/mp4; codecs="avc1.640028"'>
             <source src="screens/tour.webm" type='video/webm; codecs="vp9"'>
           </video>
         </div>
         <figcaption>
           <h3>A morning in Pulze</h3>
-          <p>Readiness and why it's that number, your week, then last night.</p>
+          <p>Readiness, your week, last night, then a question for the AI Coach.</p>
           <button class="tour-toggle" type="button" hidden><span class="tt-icon" aria-hidden="true"></span><span class="tt-label">Pause video</span></button>
         </figcaption>
       </figure>
       <figure class="screen">
-        <div class="phone"><img src="screens/sleep-780.webp" srcset="screens/sleep-780.webp 780w, screens/sleep-1170.webp 1170w" sizes="(max-width: 600px) 78vw, (max-width: 1099px) 340px, (max-width: 1439px) 28vw, 406px" width="1170" height="2634" loading="lazy" decoding="async" alt="Pulze Sleep screen: score 94 for Wednesday night, 7 hours 37 minutes asleep, what held the night back, and the five parts of the score."></div>
+        <div class="phone"><img src="screens/sleep-780.webp" srcset="screens/sleep-390.webp 390w, screens/sleep-488.webp 488w, screens/sleep-585.webp 585w, screens/sleep-780.webp 780w, screens/sleep-1170.webp 1170w" sizes="(max-width: 520px) 78vw, 390px" width="1170" height="2634" loading="lazy" decoding="async" alt="Pulze Sleep screen: score 94 for Wednesday night, 7 hours 37 minutes asleep, what held the night back, and the five parts of the score."></div>
         <figcaption>
           <h3>Sleep</h3>
           <p>Every part of the score, and what held the night back.</p>
         </figcaption>
       </figure>
       <figure class="screen">
-        <div class="phone"><img src="screens/week-780.webp" srcset="screens/week-780.webp 780w, screens/week-1170.webp 1170w" sizes="(max-width: 600px) 78vw, (max-width: 1099px) 340px, (max-width: 1439px) 28vw, 406px" width="1170" height="2634" loading="lazy" decoding="async" alt="Pulze weekly recap: week score 92 with sleep 91, activity 94 and recovery 92, and each day of the week."></div>
+        <div class="phone"><img src="screens/week-780.webp" srcset="screens/week-390.webp 390w, screens/week-488.webp 488w, screens/week-585.webp 585w, screens/week-780.webp 780w, screens/week-1170.webp 1170w" sizes="(max-width: 520px) 78vw, 390px" width="1170" height="2634" loading="lazy" decoding="async" alt="Pulze weekly recap: week score 92 with sleep 91, activity 94 and recovery 92, and each day of the week."></div>
         <figcaption>
           <h3>Weekly recap</h3>
           <p>Your week, day by day, against the week before.</p>
         </figcaption>
       </figure>
+    </div>
+    <div class="coach-demo">
+      <div class="coach-intro">
+        <h3>Ask the AI Coach</h3>
+        <p>Premium's coach answers from your own numbers, not general advice. Here's the kind of answer it gives, using the example data above.</p>
+      </div>
+      <div class="chat" aria-label="Example conversation with the AI Coach">
+        <p class="q">Why is my readiness this?</p>
+        <p class="a">Your readiness is 93 because both things it weighs look strong. Last night scored 94: 7h 37m asleep with 22% deep sleep, and nothing held the night back. Your resting heart rate is 52, right at your usual 52. You haven't logged a workout in the last 3 days, so nothing is pulling recovery down. Today is a good day for a hard session or a PR attempt. To keep it going, aim for lights out around 23:00 tonight.</p>
+      </div>
     </div>
   </section>
 
@@ -167,7 +177,7 @@
       <div class="link" style="--i:1">
         <div class="dot" aria-hidden="true"></div>
         <h3>Garmin Connect</h3>
-        <p>Syncs from the watch and shares with Health Connect once you allow it. Other watches' apps that share with Health Connect work the same way.</p>
+        <p>Syncs from the watch and shares with Health Connect once you allow it.</p>
       </div>
       <div class="link" style="--i:2">
         <div class="dot" aria-hidden="true"></div>
@@ -180,7 +190,7 @@
         <p>Scores it on your phone. Raw health data never leaves it.</p>
       </div>
     </div>
-    <p class="chain-foot">Pulze was built and tested with a Garmin watch and a FitDays smart scale. Samsung Galaxy Watch, Pixel Watch, Fitbit, Oura and WHOOP share sleep and heart rate with Health Connect too, so they should work, but they haven't been tested yet. Some of them share less than Garmin, so a few numbers may be missing. The scale is optional and adds weight and body composition.</p>
+    <p class="chain-foot">Pulze was built and tested with a Garmin watch and a FitDays smart scale. The scale is optional and adds weight and body composition.</p>
   </section>
 
   <section class="inner section" aria-labelledby="h-honest">
@@ -263,7 +273,7 @@
           </li>
           <li>
             <strong>A watch that shares with Health Connect.</strong>
-            <span>Built and tested with Garmin. Samsung Galaxy Watch, Pixel Watch, Fitbit, Oura and WHOOP should work too. A smart scale is optional.</span>
+            <span>Built and tested with Garmin. A smart scale is optional.</span>
           </li>
         </ul>
         <p class="maker">Pulze is made by one developer in Slovakia and was built and tested on his own Garmin watch and FitDays scale. Every email to support reaches him directly.</p>
@@ -287,7 +297,7 @@
     <div class="foot-fine">
       <p>Pulze is published by Peter Lovič, developer name Danlot, Sumračná&nbsp;5, 821&nbsp;02&nbsp;Bratislava, Slovakia. Contact: <a href="mailto:support.pulze.app@gmail.com">support.pulze.app@gmail.com</a>.</p>
       <p>Pulze is a fitness and wellness app, not a medical device. It does not diagnose, treat or prevent any condition. Talk to a healthcare professional about any health concern. Pulze is for people aged 16 and over.</p>
-      <p>Pulze is an independent app. It is not affiliated with, endorsed by or sponsored by Garmin or any other watch maker named on this page. Garmin and Garmin Connect are trademarks of Garmin Ltd. or its subsidiaries. Google Play, Google Groups, Health Connect, Pixel Watch and Fitbit are trademarks of Google LLC. Samsung Galaxy Watch, Oura and WHOOP are trademarks of their respective owners.</p>
+      <p>Pulze is an independent app. It is not affiliated with, endorsed by or sponsored by Garmin. Garmin and Garmin Connect are trademarks of Garmin Ltd. or its subsidiaries. Google Play, Google Groups and Health Connect are trademarks of Google LLC.</p>
     </div>
   </div>
 </footer>
