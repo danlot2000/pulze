@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pulze: Sleep Coach. Know when to push or rest.</title>
-<meta name="description" content="Pulze reads last night from your watch through Health Connect and tells you each morning whether today is for training hard or taking it easy.">
+<meta name="description" content="Pulze reads last night from your watch through Health Connect and tells you each morning whether today is for training hard or taking it easy. Built and tested with Garmin.">
 <meta name="theme-color" content="#0d1220">
 <link rel="canonical" href="https://danlot2000.github.io/pulze/">
 <meta property="og:type" content="website">
@@ -40,13 +40,14 @@
       <h1>Know when to push or&nbsp;rest.</h1>
       <div class="hero-side">
         <p>Pulze reads last night from your watch and tells you, before breakfast, whether today is for training hard or taking it easy.</p>
+        <p class="compat">Built and tested with Garmin. Pulze reads from Android's Health Connect, so other watches that share sleep and heart rate there can work too.</p>
         <a class="status" href="#beta"><i aria-hidden="true"></i>Join the beta on Google Play</a>
       </div>
     </div>
 
     <figure class="night-chart" aria-label="Example night: asleep from 23:10 to 06:53, readiness 78">
       <div class="chart">
-        <div class="wake"><strong>Readiness 78</strong><small>Woke at 06:53. Ready to train.</small></div>
+        <div class="wake"><strong>Readiness 78</strong> <small>Woke at 06:53. Ready to train.</small></div>
         <div class="chart-body">
           <div class="plot">
             <div class="stage-labels" aria-hidden="true">
@@ -87,20 +88,34 @@
       </div>
       <div class="why">
         <ul class="inputs">
-          <li><h3>Last night's sleep</h3><span class="val">84</span><p>7 h 17 min asleep, most of the deep sleep early in the night, two short wake-ups. Your usual score is 79.</p></li>
-          <li><h3>Resting heart rate</h3><span class="val">52 bpm</span><p>3 beats below your 30-day usual of 55. A lower number than usual tends to mean you've recovered.</p></li>
-          <li><h3>Training yesterday</h3><span class="val">45 min run</span><p>Your body is still recovering from yesterday evening's run. Not enough to call for a rest day.</p></li>
+          <li>
+            <h3>Last night's sleep</h3>
+            <span class="val">84</span>
+            <p>7 h 17 min asleep, most of the deep sleep early in the night, two short wake-ups. Your usual score is 79.</p>
+          </li>
+          <li>
+            <h3>Resting heart rate</h3>
+            <span class="val">52 bpm</span>
+            <p>3 beats below your 30-day usual of 55. A lower number than usual tends to mean you've recovered.</p>
+          </li>
+          <li>
+            <h3>Training yesterday</h3>
+            <span class="val">45 min run</span>
+            <p>Your body is still recovering from yesterday evening's run. Not enough to call for a rest day.</p>
+          </li>
         </ul>
         <div class="bridge">
           <h3>How 78 adds up</h3>
           <div class="bridge-bar" role="img" aria-label="Sleep adds 55 points and resting heart rate adds 35, which makes 90. Yesterday's run takes 12 away, which leaves 78.">
-            <span class="b-sleep"></span><span class="b-heart"></span><span class="b-load"></span>
+            <span class="b-sleep"></span>
+            <span class="b-heart"></span>
+            <span class="b-load"></span>
             <span class="b-mark"><b>78</b></span>
           </div>
           <ul class="bridge-key">
-            <li><i class="k-sleep" aria-hidden="true"></i><span>Sleep score 84, which counts for 65%</span><b>+55</b></li>
-            <li><i class="k-heart" aria-hidden="true"></i><span>Resting heart rate below your usual, which counts for 35%</span><b>+35</b></li>
-            <li><i class="k-load" aria-hidden="true"></i><span>Yesterday's run, still being recovered from</span><b>−12</b></li>
+            <li><i class="k-sleep" aria-hidden="true"></i> <span>Sleep score 84, which counts for 65%:</span> <b>+55</b></li>
+            <li><i class="k-heart" aria-hidden="true"></i> <span>Resting heart rate below your usual, which counts for 35%:</span> <b>+35</b></li>
+            <li><i class="k-load" aria-hidden="true"></i> <span>Yesterday's run, still being recovered from:</span> <b>−12</b></li>
           </ul>
         </div>
       </div>
@@ -112,17 +127,63 @@
     <p class="lede">Real screens from the app, filled with example data.</p>
     <div class="screens" role="region" aria-label="App screens" tabindex="0">
       <figure class="screen">
-        <div class="phone"><img src="screens/home.webp" width="780" height="1688" loading="lazy" alt="Pulze Home: readiness 93, Primed to perform, resting heart rate 52 against a usual of 52, sleep score 94, and a streak calendar."></div>
-        <figcaption><h3>Home</h3><p>Readiness, last night's score and what to focus on today.</p></figcaption>
+        <div class="phone"><img src="screens/home-780.webp" srcset="screens/home-780.webp 780w, screens/home-1170.webp 1170w" sizes="(max-width: 860px) 280px, 300px" width="1170" height="2634" loading="lazy" decoding="async" alt="Pulze Home screen: readiness 93, Primed to perform, resting heart rate 52 against a usual of 52, sleep score 94, and this week's streak."></div>
+        <figcaption>
+          <h3>Home</h3>
+          <p>Readiness, last night's score and what to focus on today.</p>
+        </figcaption>
       </figure>
       <figure class="screen">
-        <div class="phone"><img src="screens/sleep.webp" width="780" height="1688" loading="lazy" alt="Pulze Sleep: score 94, 7 hours 37 minutes asleep, what held the night back, and the five parts of the score."></div>
-        <figcaption><h3>Sleep</h3><p>Every part of the score, and what held the night back.</p></figcaption>
+        <div class="phone"><img src="screens/sleep-780.webp" srcset="screens/sleep-780.webp 780w, screens/sleep-1170.webp 1170w" sizes="(max-width: 860px) 280px, 300px" width="1170" height="2634" loading="lazy" decoding="async" alt="Pulze Sleep screen: score 94 for Wednesday night, 7 hours 37 minutes asleep, what held the night back, and the five parts of the score."></div>
+        <figcaption>
+          <h3>Sleep</h3>
+          <p>Every part of the score, and what held the night back.</p>
+        </figcaption>
       </figure>
       <figure class="screen">
-        <div class="phone"><img src="screens/week.webp" width="780" height="1688" loading="lazy" alt="Pulze weekly recap: week score 92, sleep 91, activity 94, recovery 92, and each day of the week."></div>
-        <figcaption><h3>Weekly recap</h3><p>Your week, day by day, against the week before.</p></figcaption>
+        <div class="phone"><img src="screens/week-780.webp" srcset="screens/week-780.webp 780w, screens/week-1170.webp 1170w" sizes="(max-width: 860px) 280px, 300px" width="1170" height="2634" loading="lazy" decoding="async" alt="Pulze weekly recap: week score 92 with sleep 91, activity 94 and recovery 92, and each day of the week."></div>
+        <figcaption>
+          <h3>Weekly recap</h3>
+          <p>Your week, day by day, against the week before.</p>
+        </figcaption>
       </figure>
+    </div>
+  </section>
+
+  <section class="inner section" aria-labelledby="h-chain">
+    <h2 id="h-chain">How your data gets to Pulze.</h2>
+    <div class="chain" id="chain">
+      <div class="link" style="--i:0">
+        <div class="dot" aria-hidden="true"></div>
+        <h3>Your watch</h3>
+        <p>Records sleep, heart rate and workouts. Built and tested with Garmin.</p>
+      </div>
+      <div class="link" style="--i:1">
+        <div class="dot" aria-hidden="true"></div>
+        <h3>Garmin Connect</h3>
+        <p>Syncs from the watch and shares with Health Connect once you allow it. Other watches' apps that share with Health Connect work the same way.</p>
+      </div>
+      <div class="link" style="--i:2">
+        <div class="dot" aria-hidden="true"></div>
+        <h3>Health Connect</h3>
+        <p>Android's health storage, built into Android 14 and newer. You choose what Pulze can read.</p>
+      </div>
+      <div class="link" style="--i:3">
+        <div class="dot" aria-hidden="true"></div>
+        <h3>Pulze</h3>
+        <p>Scores it on your phone. Raw health data never leaves it.</p>
+      </div>
+    </div>
+    <p class="chain-foot">Pulze was built and tested with a Garmin watch and a FitDays smart scale. Other watches, bands and scales whose apps write to Health Connect should work too, but haven't been tested yet. The scale is optional and adds weight and body composition.</p>
+  </section>
+
+  <section class="inner section" aria-labelledby="h-honest">
+    <h2 id="h-honest">Honest by design.</h2>
+    <div class="promises">
+      <p><strong>No invented numbers.</strong> If a night hasn't synced, Pulze tells you instead of guessing.</p>
+      <p><strong>Your data stays on your phone.</strong> Scores are worked out on the device. A 60-day summary is backed up only if you switch Cloud backup on.</p>
+      <p><strong>The coach asks first.</strong> It's the one feature that sends data off your phone, only when you send a message and only after you agree. Your name and email are never sent.</p>
+      <p><strong>No ads, no tracking.</strong> No analytics tools, and your data is never sold.</p>
     </div>
   </section>
 
@@ -159,39 +220,39 @@
     </div>
   </section>
 
-  <section class="inner section" aria-labelledby="h-chain">
-    <h2 id="h-chain">How your data gets to Pulze.</h2>
-    <div class="chain" id="chain">
-      <div class="link" style="--i:0"><div class="dot" aria-hidden="true"></div><h3>Your watch</h3><p>Records sleep, heart rate and workouts. Built and tested with Garmin.</p></div>
-      <div class="link" style="--i:1"><div class="dot" aria-hidden="true"></div><h3>Garmin Connect</h3><p>Syncs from the watch and shares with Health Connect once you allow it.</p></div>
-      <div class="link" style="--i:2"><div class="dot" aria-hidden="true"></div><h3>Health Connect</h3><p>Android's health storage, built into Android 14 and newer. You choose what Pulze can read.</p></div>
-      <div class="link" style="--i:3"><div class="dot" aria-hidden="true"></div><h3>Pulze</h3><p>Scores it on your phone. Raw health data never leaves it.</p></div>
-    </div>
-    <p class="chain-foot">Pulze was built and tested with a Garmin watch and a FitDays smart scale. Other watches, bands and scales whose apps write to Health Connect should work too. The scale is optional and adds weight and body composition.</p>
-  </section>
-
   <section class="beta" id="beta" aria-labelledby="h-beta">
     <div class="inner beta-grid">
-      <div>
+      <div class="beta-main">
         <h2 id="h-beta">Test Pulze before it launches.</h2>
-        <p class="lede">Pulze is in a closed test on Google Play. Send the Gmail address you use on your Android phone, and you'll get an invite link to install it.</p>
-        <a class="cta" href="mailto:support.pulze.app@gmail.com?subject=Pulze%20beta%20invite&amp;body=Hi%2C%20I%27d%20like%20to%20test%20Pulze.%0A%0AMy%20Gmail%20address%20on%20Google%20Play%3A%20%0AMy%20watch%3A%20">Ask for an invite</a>
-        <p class="beta-alt">Or email <a href="mailto:support.pulze.app@gmail.com">support.pulze.app@gmail.com</a> with your Gmail address.</p>
+        <p class="lede">Pulze is in a closed test on Google Play. Joining takes two steps with the Google account on your Android phone.</p>
+        <ol class="join">
+          <li>
+            <h3>Join the tester group</h3>
+            <p>One tap on Google Groups. That's how Google Play knows you're a tester.</p>
+            <a class="cta" href="https://groups.google.com/g/pulze-testers">Join the tester group</a>
+          </li>
+          <li>
+            <h3>Install Pulze from Google Play</h3>
+            <p>Open the tester page, tap Become a tester, then install. If it says the app isn't available, the test hasn't opened yet. Try again in a day or two.</p>
+            <a class="cta ghost" href="https://play.google.com/apps/testing/com.danlot.pulze">Open the tester page</a>
+          </li>
+        </ol>
+        <p class="beta-fine">Only the Pulze developer sees your email address in the group. It's used to run the test and nothing else, and you can leave the group any time. Questions or problems: <a href="mailto:support.pulze.app@gmail.com">support.pulze.app@gmail.com</a>.</p>
       </div>
-      <ul class="needs">
-        <li><h3>An Android phone with Health Connect</h3><p>It's built into Android 14 and newer. Older phones can get it from Google Play.</p></li>
-        <li><h3>A watch that shares with Health Connect</h3><p>Pulze was built and tested with Garmin. A smart scale is optional.</p></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="inner section" aria-labelledby="h-honest">
-    <h2 id="h-honest">Honest by design.</h2>
-    <div class="promises">
-      <p><strong>No invented numbers.</strong>If a night hasn't synced, Pulze tells you instead of guessing.</p>
-      <p><strong>Your data stays on your phone.</strong>Scores are worked out on the device. A 60-day summary is backed up only if you switch Cloud backup on.</p>
-      <p><strong>The coach asks first.</strong>It's the one feature that sends data off your phone, only when you send a message and only after you agree. Your name and email are never sent.</p>
-      <p><strong>No ads, no tracking.</strong>No analytics tools, and your data is never sold.</p>
+      <div class="beta-side">
+        <h3>What you need</h3>
+        <ul class="needs">
+          <li>
+            <strong>An Android phone with Health Connect.</strong>
+            <span>It's built into Android 14 and newer. Older phones can get it from Google Play.</span>
+          </li>
+          <li>
+            <strong>A watch that shares with Health Connect.</strong>
+            <span>Built and tested with Garmin. A smart scale is optional.</span>
+          </li>
+        </ul>
+        <p class="maker">Pulze is made by one developer in Slovakia and was built and tested on his own Garmin watch and FitDays scale. Every email to support reaches him directly.</p>
+      </div>
     </div>
   </section>
 </main>
@@ -201,6 +262,7 @@
     <div class="foot-top">
       <a class="logo" href="./"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 23.5 12.5 9l6 11.5 3-5.5 5.5 8.5" fill="none" stroke="#ff6b35" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Pulze</a>
       <nav class="foot-links" aria-label="Footer">
+        <a href="#beta">Join the beta</a>
         <a href="pulze-legal.html#privacy">Privacy Policy</a>
         <a href="pulze-legal.html#terms">Terms of Service</a>
         <a href="delete-account.html">Delete your account</a>
@@ -208,8 +270,9 @@
       </nav>
     </div>
     <div class="foot-fine">
-      <p>Pulze is published by Peter Lovič, developer name Danlot, Sumračná&nbsp;5, 821&nbsp;02&nbsp;Bratislava, Slovakia. Contact: <a href="mailto:support.pulze.app@gmail.com">support.pulze.app@gmail.com</a>.</p>      <p>Pulze is a fitness and wellness app, not a medical device. It does not diagnose, treat or prevent any condition. Talk to a healthcare professional about any health concern. Pulze is for people aged 16 and over.</p>
-      <p>Pulze is an independent app. It is not affiliated with, endorsed by or sponsored by Garmin. Garmin and Garmin Connect are trademarks of Garmin Ltd. or its subsidiaries. Google Play and Health Connect are trademarks of Google LLC.</p>
+      <p>Pulze is published by Peter Lovič, developer name Danlot, Sumračná&nbsp;5, 821&nbsp;02&nbsp;Bratislava, Slovakia. Contact: <a href="mailto:support.pulze.app@gmail.com">support.pulze.app@gmail.com</a>.</p>
+      <p>Pulze is a fitness and wellness app, not a medical device. It does not diagnose, treat or prevent any condition. Talk to a healthcare professional about any health concern. Pulze is for people aged 16 and over.</p>
+      <p>Pulze is an independent app. It is not affiliated with, endorsed by or sponsored by Garmin. Garmin and Garmin Connect are trademarks of Garmin Ltd. or its subsidiaries. Google Play, Google Groups and Health Connect are trademarks of Google LLC.</p>
     </div>
   </div>
 </footer>
