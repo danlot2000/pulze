@@ -4,6 +4,7 @@ The public website for **Pulze: Sleep Coach**, an Android app that turns your wa
 
 **Live site:** https://danlot2000.github.io/pulze/
 
+- [Join the beta](https://danlot2000.github.io/pulze/#beta)
 - [Privacy Policy](https://danlot2000.github.io/pulze/pulze-legal.html#privacy)
 - [Terms of Service](https://danlot2000.github.io/pulze/pulze-legal.html#terms)
 - [Delete your account](https://danlot2000.github.io/pulze/delete-account.html)

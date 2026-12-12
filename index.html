@@ -6,6 +6,17 @@
 <title>Pulze: Sleep Coach. Know when to push or rest.</title>
 <meta name="description" content="Pulze reads last night from your watch through Health Connect and tells you each morning whether today is for training hard or taking it easy.">
 <meta name="theme-color" content="#0d1220">
+<link rel="canonical" href="https://danlot2000.github.io/pulze/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pulze">
+<meta property="og:title" content="Pulze: Sleep Coach. Know when to push or rest.">
+<meta property="og:description" content="An honest sleep score and readiness every morning, from your watch's data. For Android, through Health Connect.">
+<meta property="og:url" content="https://danlot2000.github.io/pulze/">
+<meta property="og:image" content="https://danlot2000.github.io/pulze/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pulze on a phone: readiness 93, Primed to perform.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png">
 <link rel="preload" href="fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
@@ -15,6 +26,7 @@
   <header class="inner bar">
     <a class="logo" href="./"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 23.5 12.5 9l6 11.5 3-5.5 5.5 8.5" fill="none" stroke="#ff6b35" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Pulze</a>
     <nav aria-label="Main">
+      <a href="#beta">Beta</a>
       <a href="pulze-legal.html#privacy">Privacy</a>
       <a class="opt" href="pulze-legal.html#terms">Terms</a>
       <a href="mailto:support.pulze.app@gmail.com">Contact</a>
@@ -28,13 +40,13 @@
       <h1>Know when to push or&nbsp;rest.</h1>
       <div class="hero-side">
         <p>Pulze reads last night from your watch and tells you, before breakfast, whether today is for training hard or taking it easy.</p>
-        <p class="status"><i aria-hidden="true"></i>Coming soon to Google Play</p>
+        <a class="status" href="#beta"><i aria-hidden="true"></i>Join the beta on Google Play</a>
       </div>
     </div>
 
     <figure class="night-chart" aria-label="Example night: asleep from 23:10 to 06:53, readiness 78">
       <div class="chart">
-        <div class="wake"><strong>Readiness 78</strong><small>Woke at 06:53. Good day for a hard session.</small></div>
+        <div class="wake"><strong>Readiness 78</strong><small>Woke at 06:53. Ready to train.</small></div>
         <div class="chart-body">
           <div class="plot">
             <div class="stage-labels" aria-hidden="true">
@@ -70,14 +82,47 @@
     <div class="build">
       <div class="score-block">
         <div class="num">78</div>
-        <p class="verdict">Good day for a hard session.</p>
-        <p class="small">Example values</p>
+        <p class="verdict">Ready to train.</p>
+        <p class="small">Good recovery: moderate to hard effort is well within reach today. Example values.</p>
       </div>
-      <ul class="inputs">
-        <li><h3>Last night's sleep</h3><span class="val">84</span><p>7 h 17 min asleep, most of the deep sleep early in the night, two short wake-ups. Your usual score is 79.</p></li>
-        <li><h3>Resting heart rate</h3><span class="val">52 bpm</span><p>3 beats below your 30-day usual of 55. A lower number than usual tends to mean you've recovered.</p></li>
-        <li><h3>Training yesterday</h3><span class="val">Moderate</span><p>45 minutes of running. Not enough load to call for a rest day.</p></li>
-      </ul>
+      <div class="why">
+        <ul class="inputs">
+          <li><h3>Last night's sleep</h3><span class="val">84</span><p>7 h 17 min asleep, most of the deep sleep early in the night, two short wake-ups. Your usual score is 79.</p></li>
+          <li><h3>Resting heart rate</h3><span class="val">52 bpm</span><p>3 beats below your 30-day usual of 55. A lower number than usual tends to mean you've recovered.</p></li>
+          <li><h3>Training yesterday</h3><span class="val">45 min run</span><p>Your body is still recovering from yesterday evening's run. Not enough to call for a rest day.</p></li>
+        </ul>
+        <div class="bridge">
+          <h3>How 78 adds up</h3>
+          <div class="bridge-bar" role="img" aria-label="Sleep adds 55 points and resting heart rate adds 35, which makes 90. Yesterday's run takes 12 away, which leaves 78.">
+            <span class="b-sleep"></span><span class="b-heart"></span><span class="b-load"></span>
+            <span class="b-mark"><b>78</b></span>
+          </div>
+          <ul class="bridge-key">
+            <li><i class="k-sleep" aria-hidden="true"></i><span>Sleep score 84, which counts for 65%</span><b>+55</b></li>
+            <li><i class="k-heart" aria-hidden="true"></i><span>Resting heart rate below your usual, which counts for 35%</span><b>+35</b></li>
+            <li><i class="k-load" aria-hidden="true"></i><span>Yesterday's run, still being recovered from</span><b>−12</b></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="inner section" aria-labelledby="h-app">
+    <h2 id="h-app">What you see each morning.</h2>
+    <p class="lede">Real screens from the app, filled with example data.</p>
+    <div class="screens" role="region" aria-label="App screens" tabindex="0">
+      <figure class="screen">
+        <div class="phone"><img src="screens/home.webp" width="780" height="1688" loading="lazy" alt="Pulze Home: readiness 93, Primed to perform, resting heart rate 52 against a usual of 52, sleep score 94, and a streak calendar."></div>
+        <figcaption><h3>Home</h3><p>Readiness, last night's score and what to focus on today.</p></figcaption>
+      </figure>
+      <figure class="screen">
+        <div class="phone"><img src="screens/sleep.webp" width="780" height="1688" loading="lazy" alt="Pulze Sleep: score 94, 7 hours 37 minutes asleep, what held the night back, and the five parts of the score."></div>
+        <figcaption><h3>Sleep</h3><p>Every part of the score, and what held the night back.</p></figcaption>
+      </figure>
+      <figure class="screen">
+        <div class="phone"><img src="screens/week.webp" width="780" height="1688" loading="lazy" alt="Pulze weekly recap: week score 92, sleep 91, activity 94, recovery 92, and each day of the week."></div>
+        <figcaption><h3>Weekly recap</h3><p>Your week, day by day, against the week before.</p></figcaption>
+      </figure>
     </div>
   </section>
 
@@ -86,6 +131,7 @@
     <div class="plans">
       <div class="plan">
         <h3>Free</h3>
+        <p class="price"><strong>€0</strong>, no account needed</p>
         <p class="sub">Everything you need each morning.</p>
         <ul>
           <li><strong>Readiness</strong> from sleep, resting heart rate and training</li>
@@ -99,7 +145,8 @@
       </div>
       <div class="plan">
         <h3>Premium</h3>
-        <p class="sub">Monthly or yearly. The price and any free trial are shown in the app before you pay.</p>
+        <p class="price"><strong>€4.99</strong> a month, or <strong>€39.99</strong> a year</p>
+        <p class="sub">The yearly plan starts with a 14-day free trial for new subscribers. The app shows the price in your currency before you pay, and you can cancel any time in Google Play.</p>
         <ul>
           <li><strong>AI Coach</strong> that answers from your own numbers</li>
           <li><strong>What held your sleep back</strong>, part by part</li>
@@ -121,6 +168,21 @@
       <div class="link" style="--i:3"><div class="dot" aria-hidden="true"></div><h3>Pulze</h3><p>Scores it on your phone. Raw health data never leaves it.</p></div>
     </div>
     <p class="chain-foot">Pulze was built and tested with a Garmin watch and a FitDays smart scale. Other watches, bands and scales whose apps write to Health Connect should work too. The scale is optional and adds weight and body composition.</p>
+  </section>
+
+  <section class="beta" id="beta" aria-labelledby="h-beta">
+    <div class="inner beta-grid">
+      <div>
+        <h2 id="h-beta">Test Pulze before it launches.</h2>
+        <p class="lede">Pulze is in a closed test on Google Play. Send the Gmail address you use on your Android phone, and you'll get an invite link to install it.</p>
+        <a class="cta" href="mailto:support.pulze.app@gmail.com?subject=Pulze%20beta%20invite&amp;body=Hi%2C%20I%27d%20like%20to%20test%20Pulze.%0A%0AMy%20Gmail%20address%20on%20Google%20Play%3A%20%0AMy%20watch%3A%20">Ask for an invite</a>
+        <p class="beta-alt">Or email <a href="mailto:support.pulze.app@gmail.com">support.pulze.app@gmail.com</a> with your Gmail address.</p>
+      </div>
+      <ul class="needs">
+        <li><h3>An Android phone with Health Connect</h3><p>It's built into Android 14 and newer. Older phones can get it from Google Play.</p></li>
+        <li><h3>A watch that shares with Health Connect</h3><p>Pulze was built and tested with Garmin. A smart scale is optional.</p></li>
+      </ul>
+    </div>
   </section>
 
   <section class="inner section" aria-labelledby="h-honest">
